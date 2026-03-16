@@ -1,3 +1,12 @@
-import langchain
+from huggingface_hub import HfApi
 
-print(langchain.__version__)
+api = HfApi()
+
+models = api.list_models(
+    filter='text-generation',
+    inference='warm',
+    limit=20
+)
+
+for model in models:
+    print(model.modelId)
